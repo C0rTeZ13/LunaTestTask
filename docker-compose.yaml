@@ -9,7 +9,7 @@ services:
       - DB_CONNECTION=pgsql
       - DB_HOST=db
       - DB_PORT=5432
-      - DB_DATABASE=mkk
+      - DB_DATABASE=luna
       - DB_USERNAME=postgres
       - DB_PASSWORD=example
     depends_on:
@@ -30,7 +30,7 @@ services:
   db:
     image: postgres:15
     environment:
-      POSTGRES_DB: mkk
+      POSTGRES_DB: luna
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: example
     volumes:
@@ -38,7 +38,7 @@ services:
     ports:
       - "5432:5432"
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d field"]
+      test: ["CMD-SHELL", "pg_isready -U postgres -d luna"]
       interval: 5s
       timeout: 5s
       retries: 5

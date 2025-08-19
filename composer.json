@@ -1,7 +1,7 @@
 {
-    "name": "c0rtez13/mkktesttask",
+    "name": "c0rtez13/lunatesttask",
     "type": "project",
-    "description": "MKK test task",
+    "description": "Luna test task",
     "keywords": ["laravel", "framework"],
     "license": "MIT",
     "require": {
