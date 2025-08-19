@@ -17,6 +17,6 @@ class SearchOrganizationsInRegionAction
         return Organization::query()->whereHas('building', function ($query) use ($minLat, $maxLat, $minLng, $maxLng) {
             $query->whereBetween('latitude', [$minLat, $maxLat])
                 ->whereBetween('longitude', [$minLng, $maxLng]);
-        })->get();
+        })->with("building")->get();
     }
 }
