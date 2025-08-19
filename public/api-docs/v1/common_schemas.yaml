@@ -1,0 +1,211 @@
+Address:
+  type: object
+  nullable: true
+  properties:
+    address_string:
+      type: string
+      description: Full address string
+      nullable: true
+      example: 107140, Moscow, Krasnoselsky district, Verkhnyaya Krasnoselskaya st., building 3A
+    country_code:
+      type: string
+      nullable: true
+      example: RU
+    post_index:
+      type: string
+      nullable: true
+      example: "124482"
+    region:
+      type: string
+      nullable: true
+      example: Moscow
+    region_guid:
+      type: string
+      nullable: true
+      example: 0c5b2444-70a0-4932-980c-b4dc0d3f02b5
+    area:
+      type: string
+      nullable: true
+      example: Central
+    area_guid:
+      type: string
+      nullable: true
+      example: ""
+    city:
+      type: string
+      nullable: true
+      example: Zelenograd
+    city_guid:
+      type: string
+      nullable: true
+      example: ec44c0ee-bf24-41c8-9e1c-76136ab05cbf
+    street:
+      type: string
+      nullable: true
+      example: Verkhnyaya Krasnoselskaya st.
+    house:
+      type: string
+      nullable: true
+      example: "305"
+    block:
+      description: Building/Block number
+      type: string
+      nullable: true
+      example: ""
+    flat:
+      description: Apartment/Office number
+      type: string
+      nullable: true
+      example: "5"
+    floor:
+      type: string
+      description: Floor number
+      nullable: true
+      example: "2"
+    porch:
+      type: string
+      description: Entrance number
+      nullable: true
+      example: ""
+    intercom:
+      type: string
+      description: Intercom code
+      nullable: true
+      example: "001#777"
+    geo_lat:
+      description: Latitude coordinate
+      type: string
+      nullable: true
+      example: "55.013548"
+    geo_lon:
+      description: Longitude coordinate
+      type: string
+      nullable: true
+      example: "36.115588"
+  required:
+    - address_string
+
+PaginationTypeCursorEnum:
+  type: string
+  description: >
+    * Pagination types:
+    * `cursor` - Пагинация используя cursor
+  enum:
+    - cursor
+  x-enum-varnames:
+    - CURSOR
+
+PaginationTypeOffsetEnum:
+  type: string
+  description: >
+    * Pagination types:
+    * `offset` - Пагинация используя offset
+  enum:
+    - offset
+  x-enum-varnames:
+    - OFFSET
+
+PaginationTypeEnum:
+  type: string
+  description: |
+    Pagination types:
+    * `cursor` - Пагинация используя cursor
+    * `offset` - Пагинация используя offset
+  enum:
+    - cursor
+    - offset
+  x-enum-varnames:
+    - CURSOR
+    - OFFSET
+
+RequestBodySort:
+  type: array
+  items:
+    type: string
+
+RequestBodyInclude:
+  type: array
+  items:
+    type: string
+
+RequestBodyPagination:
+  oneOf:
+    - $ref: '#/RequestBodyCursorPagination'
+    - $ref: '#/RequestBodyOffsetPagination'
+
+RequestBodyCursorPagination:
+  type: object
+  properties:
+    cursor:
+      type: string
+      example: ""
+    limit:
+      type: integer
+      example: 20
+    type:
+      description: Pagination type
+      allOf:
+        - type: string
+        - $ref: '#/PaginationTypeCursorEnum'
+
+RequestBodyOffsetPagination:
+  type: object
+  properties:
+    limit:
+      type: integer
+      example: 20
+    offset:
+      type: integer
+      example: 0
+    type:
+      description: Pagination type
+      allOf:
+        - type: string
+        - $ref: '#/PaginationTypeOffsetEnum'
+
+ResponseBodyPagination:
+  oneOf:
+    - $ref: '#/ResponseBodyCursorPagination'
+    - $ref: '#/ResponseBodyOffsetPagination'
+
+ResponseBodyCursorPagination:
+  type: object
+  properties:
+    cursor:
+      type: string
+      example: "eyJpZCI6MTAsIl9wb2ludHNUb05leHRJdGVtcyI6dHJ1ZX0"
+      nullable: true
+    limit:
+      type: integer
+      example: 20
+    next_cursor:
+      type: string
+      example: "eyJpZCI6MTAsIl9wb2ludHNUb05leHRJdGVtcyI6dHJ1ZX0"
+      nullable: true
+    previous_cursor:
+      type: string
+      example: "eyJpZCI6MTAsIl9wb2ludHNUb05leHRJdGVtcyI6dHJ1ZX0"
+      nullable: true
+    type:
+      description: Pagination type
+      allOf:
+        - type: string
+        - $ref: '#/PaginationTypeCursorEnum'
+
+ResponseBodyOffsetPagination:
+  type: object
+  properties:
+    limit:
+      type: integer
+      example: 20
+    offset:
+      type: integer
+      example: 0
+    total:
+      type: integer
+      example: 253
+    type:
+      description: Pagination type
+      allOf:
+        - type: string
+        - $ref: '#/PaginationTypeOffsetEnum'

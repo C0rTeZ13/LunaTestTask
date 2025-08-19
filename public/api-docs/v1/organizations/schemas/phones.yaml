@@ -1,0 +1,4 @@
+Phone:
+  number:
+    type: string
+    example: "+79999999999"

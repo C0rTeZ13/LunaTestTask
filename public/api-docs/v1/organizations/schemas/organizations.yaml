@@ -1,0 +1,102 @@
+OrganizationReadonlyProperties:
+  type: object
+  properties:
+    id:
+      type: integer
+      example: 1
+    created_at:
+      type: string
+      format: date-time
+      description: Date of creation
+      example: "2021-01-15T14:55:35.000000Z"
+    updated_at:
+      type: string
+      format: date-time
+      description: Date of update
+      example: "2021-01-15T14:55:35.000000Z"
+  required:
+    - id
+    - created_at
+    - updated_at
+
+OrganizationFillableProperties:
+  type: object
+  properties:
+    name:
+      type: string
+      example: "Name"
+
+OrganizationRequiredProperties:
+  required:
+    - name
+
+OrganizationIncludes:
+  type: object
+  properties:
+    phones:
+      type: array
+      items:
+        $ref: './phones.yaml#/Phone'
+    building:
+      $ref: './buildings.yaml#/Building'
+
+Organization:
+  allOf:
+    - $ref: '#/OrganizationReadonlyProperties'
+    - $ref: '#/OrganizationFillableProperties'
+    - $ref: '#/OrganizationRequiredProperties'
+    - $ref: '#/OrganizationIncludes'
+
+SearchOrganizationsRequest:
+  type: object
+  properties:
+    sort:
+      $ref: '../../common_schemas.yaml#/RequestBodySort'
+    filter:
+      type: object
+    include:
+      $ref: '../../common_schemas.yaml#/RequestBodyInclude'
+    pagination:
+      $ref: '../../common_schemas.yaml#/RequestBodyPagination'
+
+SearchOrganizationsResponse:
+  type: object
+  properties:
+    data:
+      type: array
+      items:
+        $ref: '#/Organization'
+    meta:
+      type: object
+      properties:
+        pagination:
+          $ref: '../../common_schemas.yaml#/ResponseBodyPagination'
+  required:
+    - data
+    - meta
+
+SearchInRegionOrganizationsRequest:
+  type: object
+  properties:
+    min_lat:
+      type: number
+      example: 45.0
+    max_lat:
+      type: number
+      example: 45.0
+    min_lng:
+      type: number
+      example: 45.0
+    max_lng:
+      type: number
+      example: 45.0
+
+OrganisationsResponse:
+  type: object
+  properties:
+    data:
+      type: array
+      items:
+        $ref: '#/Organization'
+    required:
+      - data

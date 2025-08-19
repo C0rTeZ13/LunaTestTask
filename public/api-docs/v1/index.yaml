@@ -1,0 +1,53 @@
+openapi: 3.0.0
+info:
+  title: MKK
+  version: 1.0.0
+  description: API для поиска организаций
+
+servers:
+  - url: http://localhost:8000/api
+    description: Development Server
+
+tags:
+  - name: organizations
+    description: Операции с организациями
+
+paths:
+  /organizations:search:
+    $ref: "./organizations/paths.yaml#/OrganizationsSearch"
+  /organizations:in-region:
+    $ref: "./organizations/paths.yaml#/OrganizationsSearchInRegion"
+  /organizations/{id}:
+    $ref: "./organizations/paths.yaml#/Organization"
+
+components:
+  parameters:
+    X-API-Token:
+      name: X-API-Token
+      in: header
+      required: true
+      schema:
+        type: string
+      description: API токен пользователя
+
+  responses:
+    BadRequest:
+      description: Неверный запрос
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              message:
+                type: string
+                example: "Ошибка валидации"
+    NotFound:
+      description: Ресурс не найден
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              message:
+                type: string
+                example: "Бронирование не найдено"

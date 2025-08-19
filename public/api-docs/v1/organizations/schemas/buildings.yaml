@@ -1,0 +1,11 @@
+Building:
+  address:
+    $ref: '../../common_schemas.yaml#/Address'
+  latitude:
+    type: number
+    example: 35.0
+    nullable: true
+  longitude:
+    type: number
+    example: 51.0
+    nullable: true

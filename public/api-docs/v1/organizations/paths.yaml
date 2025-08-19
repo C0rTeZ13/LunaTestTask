@@ -1,0 +1,73 @@
+OrganizationsSearch:
+  post:
+    summary: Поиск организаций
+    tags:
+      - organizations
+    parameters:
+      - $ref: '../index.yaml#/components/parameters/X-API-Token'
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: './schemas/organizations.yaml#/SearchOrganizationsRequest'
+    responses:
+      '201':
+        description: Организации найдены
+        content:
+          application/json:
+            schema:
+              $ref: './schemas/organizations.yaml#/SearchOrganizationsResponse'
+      '400':
+        $ref: '../index.yaml#/components/responses/BadRequest'
+OrganizationsSearchInRegion:
+  post:
+    summary: Поиск организаций в области
+    tags:
+      - organizations
+    parameters:
+      - $ref: '../index.yaml#/components/parameters/X-API-Token'
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: './schemas/organizations.yaml#/SearchInRegionOrganizationsRequest'
+    responses:
+      '201':
+        description: Организации найдены
+        content:
+          application/json:
+            schema:
+              $ref: './schemas/organizations.yaml#/OrganisationsResponse'
+      '400':
+        $ref: '../index.yaml#/components/responses/BadRequest'
+Organization:
+  get:
+    summary: Получение организации по Id
+    tags:
+      - organizations
+    parameters:
+      - $ref: '../index.yaml#/components/parameters/X-API-Token'
+      - $ref: '#/OrganizationId'
+    responses:
+      '201':
+        description: Организация найдена
+        content:
+          application/json:
+            schema:
+              $ref: './schemas/organizations.yaml#/OrganisationsResponse'
+      '400':
+        $ref: '../index.yaml#/components/responses/BadRequest'
+      '404':
+        $ref: '../index.yaml#/components/responses/NotFound'
+
+OrganizationId:
+  in: path
+  name: id
+  required: true
+  schema:
+    type: integer
+    minimum: 1
+  description: Числовой Id
+  example: 1
